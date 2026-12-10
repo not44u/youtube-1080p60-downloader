@@ -1,5 +1,9 @@
 # YouTube 1080p60+ 下载器
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Powered by yt-dlp](https://img.shields.io/badge/powered%20by-yt--dlp-red.svg)](https://github.com/yt-dlp/yt-dlp)
+
 一个带图形界面的 YouTube 视频下载器，默认就冲着 **1080p / 60fps** 去：
 优先选择 1080p 的 60 帧流，源视频没有 60 帧或没有 1080p 时按固定规则回退，
 并且**把最终下载到的真实分辨率和帧率打印出来**（不是只报个"1080p"了事）。
@@ -364,3 +368,15 @@ Python 3.11+，而本机是 3.10，所以直接用它作为下载引擎。
 ## 关于 JS 运行时
 
 外部引擎内置 JS 挑战求解（它会自己找 `deno`），所以不需要在 Python 里装 node。
+
+## 许可与致谢
+
+本项目代码以 **MIT** 许可发布，见 [LICENSE](LICENSE)。
+
+* [yt-dlp](https://github.com/yt-dlp/yt-dlp)（Unlicense）—— 下载内核，运行时由
+  `tools/fetch_engine.py` 从官方发布页拉取，不随本仓库分发。
+* [FFmpeg](https://ffmpeg.org/)（LGPL/GPL）—— 音视频合并，需自行安装。
+* Tkinter（Python 标准库，PSF）—— 图形界面。
+
+> 仅供个人学习、备份自己有权限的内容使用。请遵守 YouTube 服务条款和当地版权法，
+> 不要用本工具批量抓取、二次分发他人作品。
