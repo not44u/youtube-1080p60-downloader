@@ -1,0 +1,21 @@
+# 第三方下载引擎（39MB，不入库，首次运行 setup-engine.bat 拉取）
+bin/
+
+# 本机设置（含个人路径，不入库）
+settings.json
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 下载/测试产物
+*.part
+*.ytdl
+node_report*.json
+node_switch_report.json
+tmp/
+*.mp4
+*.webm
+*.m4a
+*.mkv
