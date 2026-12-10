@@ -329,7 +329,7 @@ python -m unittest discover -s tests -v
 
 ### 克隆仓库后第一次运行
 
-`bin/`（39MB 官方 yt-dlp）不放进仓库，克隆后拉一次即可：
+`bin/`（官方 yt-dlp，约 39MB）不放进仓库，克隆后拉一次即可：
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -337,10 +337,13 @@ setup-engine.bat            # 或 python tools/fetch_engine.py
 start-gui.bat
 ```
 
+`setup-engine.bat` 下的是 **onedir 版**（`yt-dlp_win.zip` 解压成 `yt-dlp.exe` + `_internal`），
+启动时不需要解压，比单文件版快、也不受临时目录限制。想用单文件版加 `--onefile`。
+
 
 ## 实现要点
 
-* **双引擎**：默认调用 `bin\yt-dlp\yt-dlp.exe`（2026.10.26）。新版 yt-dlp 的
+* **双引擎**：默认调用 `bin\yt-dlp\yt-dlp.exe`（官方新版）。新版 yt-dlp 的
   `tv` / `visionos` 客户端不会被 YouTube 的"确认不是机器人"拦住，拿到的媒体直链能
   正常下载；旧版 Python 内嵌引擎（2026.07）拿到的 `android_vr` 直链经常在下载时 403，
   所以留作后备。
@@ -351,12 +354,12 @@ start-gui.bat
 
 ### 关于 `bin\yt-dlp` 目录
 
-这是从本机 Captae 整合包里拷过来的官方 yt-dlp 独立版（39MB，含 `_internal`）。
-新版 yt-dlp 要求 Python 3.11+，而本机是 3.10，所以直接用它作为下载引擎。
-**别删它**，删了会自动回退到 Python 内嵌的旧引擎（又能下，但大文件容易 403）。
+里面是官方 yt-dlp 的 onedir 版（`yt-dlp.exe` + `_internal`）。新版 yt-dlp 要求
+Python 3.11+，而本机是 3.10，所以直接用它作为下载引擎。
+**别删它**，删了会自动回退到 Python 内嵌的旧引擎（能下，但大文件容易 403）。
 
-想升级这个引擎：下载 [yt-dlp 官方 Windows 独立版](https://github.com/yt-dlp/yt-dlp/releases/latest)，
-把 `yt-dlp.exe` 和 `_internal` 一起解压覆盖 `bin\yt-dlp\` 即可。
+升级引擎：重跑 `setup-engine.bat` 即可（总是拉最新版），或指定版本
+`python tools/fetch_engine.py --version 2026.12.06`。
 
 ## 关于 JS 运行时
 
